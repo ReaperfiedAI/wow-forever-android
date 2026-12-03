@@ -14,11 +14,12 @@ fetched at runtime and rendered in a RecyclerView.
 
 ```
 wow-forever-android/
-├── build.gradle                  # root Gradle config (AGP + kotlin-android plugin)
+├── settings.gradle               # repositories + module list
+├── build.gradle                  # plugin versions (AGP + Kotlin)
 ├── gradle.properties
 ├── app/
 │   ├── build.gradle              # :app module — com.android.application + kotlin-android
-│   └── src/main/kotlin/com/reaperfiedai/wowforever/
+│   └── src/main/kotlin/com/reaperfiedai/wowforever/   (manifest in src/main, tests in src/test)
 │       ├── TalentData.kt         # data model + CSV parser
 │       ├── TalentsFetcher.kt     # network fetch of the talents CSV
 │       └── MainActivity.kt       # RecyclerView UI (adapter + entry point)
@@ -40,13 +41,12 @@ Header order is resolved by name, so columns may be reordered without code chang
 
 ## Building
 
-The project uses the classic Kotlin/Android toolchain (`kotlin-android` plugin + kotlinc-style
-`android.*` stdlib bindings). Open in Android Studio / point Gradle at your Android SDK to build:
+Needs JDK 17 or newer and the Android SDK (platform 36). Open the folder in Android Studio, or
+set `sdk.dir` in `local.properties` (or `ANDROID_HOME`) and run:
 
 ```
-gradle :app:build
+./gradlew :app:assembleDebug     # APK in app/build/outputs/apk/debug/
+./gradlew :app:testDebugUnitTest # CSV parser tests
 ```
 
-Plugin versions are pinned in the root `build.gradle` (as in the kotlinc-android standalone
-reference project); bump them if your local toolchain differs. Note: this scaffold has not been
-compiled in CI yet — first build is untested against a real Android SDK.
+Plugin versions are pinned in the root `build.gradle`.

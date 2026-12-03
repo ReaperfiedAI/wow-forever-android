@@ -10,3 +10,7 @@ build/
 
 # Local env overrides
 local/
+
+# Machine-specific Android SDK path
+local.properties
+.idea/

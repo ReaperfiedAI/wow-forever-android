@@ -57,6 +57,7 @@ fun parseCsvRows(text: String): List<List<String>> {
         }
         i += 1
     }
+    if (inQuotes) throw IllegalArgumentException("talents CSV has an unterminated quoted field")
     if (field.isNotEmpty() || row.isNotEmpty()) {
         row.add(field)
         rows.add(row)
@@ -67,18 +68,18 @@ fun parseCsvRows(text: String): List<List<String>> {
 /** Parses the fetched CSV text into the typed talent model. */
 fun parseTalentsCsv(csv: String): List<Talent> {
     val rows = parseCsvRows(csv)
-    if (rows.isEmpty()) throw ArgumentError("talents CSV is empty")
+    if (rows.isEmpty()) throw IllegalArgumentException("talents CSV is empty")
 
     val header = rows[0].map { it.trim().lowercase() }
     val columnIndex = requiredColumns.map { col ->
         val idx = header.indexOf(col)
-        if (idx < 0) throw ArgumentError("talents CSV is missing column '$col'")
+        if (idx < 0) throw IllegalArgumentException("talents CSV is missing column '$col'")
         idx
     }
 
     return rows.drop(1).map { row ->
         Talent(
-            id = row.getOrElse( columnIndex[0]) { "" }.trim(),
+            id = row.getOrElse(columnIndex[0]) { "" }.trim(),
             name = row.getOrElse(columnIndex[1]) { "" }.trim(),
             tier = row.getOrElse(columnIndex[2]) { "" }.trim().toIntOrNull() ?: 0,
             requires = row.getOrElse(columnIndex[3]) { "" }
@@ -89,3 +90,10 @@ fun parseTalentsCsv(csv: String): List<Talent> {
         )
     }
 }
+
+/** Second line of a list row: description, then prerequisite ids if there are any. */
+fun talentDetails(talent: Talent): String =
+    listOfNotNull(
+        talent.description.ifEmpty { null },
+        talent.requires.takeIf { it.isNotEmpty() }?.joinToString(prefix = "requires: "),
+    ).joinToString(" · ")
