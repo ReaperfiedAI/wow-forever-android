@@ -1,0 +1,8 @@
+id,name,tier,requires,description
+iron-grip,Iron Grip,1,,+5% melee critical strike damage.
+riposte,"Riposte",2,iron-grip,"Enters a counter-stance: ""parry"" chance +8%."
+tiger-combo,Tiger Combo Strike,2,iron-grip,+6% beast combo finisher damage.
+focused-aim,Focused Aim,1,,+4% ranged damage at 60+ focus.
+masters-call,"Master's Call",3,focused-aim|riposte,Companion takes -10% damage from non-players.
+survival-instinct,Survival Instinct,2,,Self-root immunity on command; 90s cooldown.
+endurance-hunt,"Endurance Hunt",3,survival-instinct,"+15% stamina cost reduction while ""hunting""."

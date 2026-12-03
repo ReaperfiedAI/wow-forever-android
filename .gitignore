@@ -1,0 +1,12 @@
+# Gradle / IDE artifacts
+*.iml
+.gradle/
+build/
+.settings/
+
+# Kotlin daemon + caches
+*.ktc
+.kotlin/
+
+# Local env overrides
+local/
