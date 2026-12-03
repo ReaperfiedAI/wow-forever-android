@@ -41,7 +41,7 @@ Header order is resolved by name, so columns may be reordered without code chang
 
 ## Building
 
-Needs JDK 17 or newer and the Android SDK (platform 36). Open the folder in Android Studio, or
+Needs JDK 17 or newer and the Android SDK (platform 35). Open the folder in Android Studio, or
 set `sdk.dir` in `local.properties` (or `ANDROID_HOME`) and run:
 
 ```
@@ -50,3 +50,9 @@ set `sdk.dir` in `local.properties` (or `ANDROID_HOME`) and run:
 ```
 
 Plugin versions are pinned in the root `build.gradle`.
+
+### VPN Portal App builder
+
+Pick `wow-forever-android` and tap **Build & install**. The default APK path is correct. The versions
+match VpnPortal (AGP 8.7.3, Gradle 8.11.1, Kotlin 2.0.21, SDK 35). Don't edit files in the build
+server's copy: App builder updates it with `git pull --ff-only`, which stops on conflicting changes.
